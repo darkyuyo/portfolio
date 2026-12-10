@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent } from '../../data/books'
 
@@ -20,7 +20,7 @@ export default function CoursesSection({ content }: Props) {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {content.items.map((course, i) => (
-          <motion.div
+          <m.div
             key={course.name.en}
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
@@ -45,7 +45,7 @@ export default function CoursesSection({ content }: Props) {
                 {course.provider}{course.year ? ` · ${course.year}` : ''}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>

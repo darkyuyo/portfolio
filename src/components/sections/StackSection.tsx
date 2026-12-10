@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent } from '../../data/books'
 
@@ -40,7 +40,7 @@ export default function StackSection({ content }: Props) {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {group.skills.map((skill, si) => (
-                <motion.span
+                <m.span
                   key={skill}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function StackSection({ content }: Props) {
                   }}
                 >
                   {skill}
-                </motion.span>
+                </m.span>
               ))}
             </div>
           </div>

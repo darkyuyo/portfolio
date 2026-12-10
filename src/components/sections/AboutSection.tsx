@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent } from '../../data/books'
 
@@ -22,7 +22,7 @@ export default function AboutSection({ content }: Props) {
       {/* Paragraphs */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '32px' }}>
         {content.text.map((paragraph, i) => (
-          <motion.p
+          <m.p
             key={i}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -30,7 +30,7 @@ export default function AboutSection({ content }: Props) {
             style={{ fontSize: 'clamp(0.92rem, 2.6vw, 1.02rem)', lineHeight: 1.75, color: '#3a2a1a', margin: 0 }}
           >
             {paragraph[lang]}
-          </motion.p>
+          </m.p>
         ))}
       </div>
 
@@ -41,7 +41,7 @@ export default function AboutSection({ content }: Props) {
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {content.highlights.map((item, i) => (
-            <motion.span
+            <m.span
               key={item.en}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -58,7 +58,7 @@ export default function AboutSection({ content }: Props) {
               }}
             >
               {item[lang]}
-            </motion.span>
+            </m.span>
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { ReactElement } from 'react'
 import type { BookContent } from '../../data/books'
@@ -29,7 +29,7 @@ export default function ContactSection({ content }: Props) {
       </div>
 
       {/* Closing quote */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.1, duration: 0.6 }}
@@ -58,11 +58,11 @@ export default function ContactSection({ content }: Props) {
         >
           {t('books.contact.quoteAuthor')}
         </p>
-      </motion.div>
+      </m.div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', width: '100%', maxWidth: '360px', minWidth: 0 }}>
         {content.items.map((item, i) => (
-          <motion.div
+          <m.div
             key={item.value}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -70,6 +70,7 @@ export default function ContactSection({ content }: Props) {
           >
             {item.href ? (
               <a
+                className="contact-link"
                 href={item.href}
                 download={item.href.endsWith('.pdf') ? 'Alfredo-Llanos-CV.pdf' : undefined}
                 target={item.href.startsWith('http') ? '_blank' : undefined}
@@ -113,7 +114,7 @@ export default function ContactSection({ content }: Props) {
                 </div>
               </div>
             )}
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>

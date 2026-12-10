@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { m, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { BOOKS } from '../../data/books'
 import PageFlip from './PageFlip'
@@ -92,12 +92,26 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
   const book = bookId ? BOOKS.find((b) => b.id === bookId) : null
   const pages = book ? buildPages(book, stacked) : []
   const coverWidth = width < 1100 ? '32%' : '38%'
+  const closeRef = useRef<HTMLButtonElement | null>(null)
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    closeRef.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      previouslyFocused?.focus?.({ preventScroll: true })
+    }
+  }, [onClose])
 
   return (
     <AnimatePresence>
       {book && (
         <>
-          <motion.div
+          <m.div
             key="backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -127,8 +141,11 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
               boxSizing: 'border-box',
             }}
           >
-            <motion.div
+            <m.div
               key="book-open"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="book-title"
               initial={{ opacity: 0, scale: 0.88, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.88, y: 16 }}
@@ -169,11 +186,13 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
                       {book.spine.roman}
                     </span>
                     <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.2)', flexShrink: 0 }} />
-                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(0.95rem, 4.4vw, 1.15rem)', fontWeight: 700, color: 'rgba(255,255,255,0.95)', margin: 0, fontStyle: 'italic', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <h2 id="book-title" style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(0.95rem, 4.4vw, 1.15rem)', fontWeight: 700, color: 'rgba(255,255,255,0.95)', margin: 0, fontStyle: 'italic', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {t(book.spine.titleKey as Parameters<typeof t>[0])}
                     </h2>
                   </div>
                   <button
+                    ref={closeRef}
+                    type="button"
                     onClick={onClose}
                     aria-label={t('ui.close')}
                     style={{
@@ -213,7 +232,7 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
                   <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '120px', height: '120px', borderRadius: '50%', border: '1px solid rgba(201,162,39,0.15)' }} />
                   <div style={{ position: 'absolute', bottom: '-30px', left: '-30px', width: '90px', height: '90px', borderRadius: '50%', border: '1px solid rgba(201,162,39,0.1)' }} />
 
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.4 }}
@@ -222,25 +241,25 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
                     <p style={{ fontFamily: 'var(--font-serif)', fontSize: '0.78rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '16px' }}>
                       {book.spine.roman}
                     </p>
-                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.45rem, 2.4vw, 2.1rem)', fontWeight: 700, color: 'rgba(255,255,255,0.95)', lineHeight: 1.25, marginBottom: '12px', fontStyle: 'italic' }}>
+                    <h2 id="book-title" style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.45rem, 2.4vw, 2.1rem)', fontWeight: 700, color: 'rgba(255,255,255,0.95)', lineHeight: 1.25, marginBottom: '12px', fontStyle: 'italic' }}>
                       {t(book.spine.titleKey as Parameters<typeof t>[0])}
                     </h2>
                     <div style={{ width: '40px', height: '1px', background: 'rgba(201,162,39,0.6)', margin: '0 auto 12px' }} />
                     <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(0.82rem, 1.4vw, 0.92rem)', color: 'rgba(255,255,255,0.5)', lineHeight: 1.5 }}>
                       {t(book.spine.subtitleKey as Parameters<typeof t>[0])}
                     </p>
-                  </motion.div>
+                  </m.div>
                 </div>
               )}
 
               {!stacked && <div style={{ width: '4px', background: 'linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 100%)', flexShrink: 0 }} />}
 
               <div
+                className="paper"
                 style={{
                   flex: 1,
                   minWidth: 0,
                   minHeight: 0,
-                  background: 'var(--color-page-cream)',
                   display: 'flex',
                   flexDirection: 'column',
                   overflow: 'hidden',
@@ -249,6 +268,8 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
               >
                 {!stacked && (
                   <button
+                    ref={closeRef}
+                    type="button"
                     onClick={onClose}
                     aria-label={t('ui.close')}
                     style={{
@@ -281,7 +302,7 @@ export default function BookOpen({ bookId, onClose }: BookOpenProps) {
                   bookHighlight={book.spine.highlightColor}
                 />
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </>
       )}

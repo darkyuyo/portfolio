@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useViewport } from '../../hooks/useIsMobile'
 
 const IconPlay = () => (
@@ -23,16 +23,11 @@ export default function AudioPlayer({ hidden }: { hidden?: boolean }) {
   const { width, isMobile } = useViewport()
   const dockDesktop = width >= 1100
 
-  useEffect(() => {
-    const audio = new Audio('/audio/ambient.mp3')
-    audio.loop = true
-    audio.volume = 0.2
-    audio.addEventListener('error', () => setAvailable(false))
-    audioRef.current = audio
-    return () => {
-      audio.pause()
-      audioRef.current = null
-    }
+  // The track (3.5 MB) is created on the first play, so visitors who never
+  // press play never download it.
+  useEffect(() => () => {
+    audioRef.current?.pause()
+    audioRef.current = null
   }, [])
 
   useEffect(() => {
@@ -41,8 +36,15 @@ export default function AudioPlayer({ hidden }: { hidden?: boolean }) {
   }, [volume])
 
   const toggle = () => {
+    if (!available) return
+    if (!audioRef.current) {
+      const created = new Audio('/audio/ambient.mp3')
+      created.loop = true
+      created.volume = volume
+      created.addEventListener('error', () => setAvailable(false))
+      audioRef.current = created
+    }
     const audio = audioRef.current
-    if (!audio || !available) return
     if (playing) {
       audio.pause()
       setPlaying(false)
@@ -65,8 +67,9 @@ export default function AudioPlayer({ hidden }: { hidden?: boolean }) {
       alignItems: 'center',
       gap: '10px',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(26,18,8,0.7)', padding: '8px', borderRadius: '999px', border: '1px solid rgba(201,162,39,0.18)', backdropFilter: 'blur(6px)', boxShadow: '0 6px 18px rgba(0,0,0,0.45)' }}>
-        <motion.button
+      <div className="glass-pill" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 12px 6px 6px', borderRadius: '999px' }}>
+        <m.button
+          type="button"
           onClick={toggle}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
@@ -85,7 +88,7 @@ export default function AudioPlayer({ hidden }: { hidden?: boolean }) {
           }}
         >
           {playing ? <IconPause /> : <IconPlay />}
-        </motion.button>
+        </m.button>
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <input

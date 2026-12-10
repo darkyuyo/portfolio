@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { Book } from '../../data/books'
 
@@ -6,6 +6,7 @@ type BookSpineProps = {
   book: Book
   index: number
   onClick: () => void
+  onIntent?: () => void
   widthScale?: number
   heightScale?: number
 }
@@ -27,6 +28,7 @@ export default function BookSpine({
   book,
   index,
   onClick,
+  onIntent,
   widthScale = 1,
   heightScale = 1,
 }: BookSpineProps) {
@@ -39,8 +41,13 @@ export default function BookSpine({
   const romanSize = compact ? '0.64rem' : '0.75rem'
 
   return (
-    <motion.button
+    <m.button
+      type="button"
+      className="book-spine"
       onClick={onClick}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
+      title={title}
       aria-label={`${t('ui.openBook')}: ${title}`}
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
@@ -72,7 +79,6 @@ export default function BookSpine({
         cursor: 'pointer',
         border: 'none',
         padding: compact ? '8px 0' : 0,
-        outline: 'none',
         boxShadow: `
           inset -3px 0 6px rgba(0,0,0,0.35),
           inset 2px 0 4px rgba(255,255,255,0.06),
@@ -140,7 +146,7 @@ export default function BookSpine({
         }}
       />
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         whileHover={{ opacity: 1 }}
         style={{
@@ -150,6 +156,6 @@ export default function BookSpine({
           pointerEvents: 'none',
         }}
       />
-    </motion.button>
+    </m.button>
   )
 }

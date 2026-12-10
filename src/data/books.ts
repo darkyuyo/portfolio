@@ -322,7 +322,6 @@ export const BOOKS: Book[] = [
           description: { es: 'Plataforma que convierte solicitudes llegadas por correo en tickets/workflows trazables: parseo, enrutamiento, estados y seguimiento para reducir el procesamiento manual.', en: 'Platform that turns inbound email requests into traceable tickets/workflows: parsing, routing, statuses and tracking to cut manual processing.' },
           challenge: { es: 'Correos con formatos irregulares, adjuntos y múltiples remitentes debían entrar a flujos estructurados sin perder contexto ni historial.', en: 'Irregular email formats, attachments and multiple senders had to enter structured flows without losing context or history.' },
           solution: { es: 'Pipeline ActionMailbox con reglas de enrutamiento, estados versionados en PostgreSQL y panel operativo para revisar/avanzar cada solicitud.', en: 'ActionMailbox pipeline with routing rules, versioned statuses in PostgreSQL and an ops panel to review/advance each request.' },
-          github: 'https://github.com/darkyuyo',
         },
         {
           name: 'EduMatch',
@@ -362,7 +361,7 @@ export const BOOKS: Book[] = [
           description: { es: 'Compendio privado de referencia para la mesa de D&D (reglas 2024): monstruos, conjuros, clases, especies, equipo, hojas de personaje y mapas, con interfaz bilingüe ES/EN a partir de los PDFs del Manual del Jugador y el Manual de Monstruos.', en: 'Private D&D 2024 table reference: monsters, spells, classes, species, gear, character sheets and maps, with a bilingual ES/EN UI built from Player’s Handbook and Monster Manual PDFs.' },
           challenge: { es: 'Pasar PDFs irregulares (texto + OCR) a datos tipados bilingües útiles en mesa, sin perder estructura ni calidad de búsqueda/filtrado.', en: 'Turning messy PDFs (text + OCR) into typed bilingual data useful at the table without losing structure or search/filter quality.' },
           solution: { es: 'Pipeline de extracción/parseo con validación Zod, app Next.js con i18n, fichas enlazadas al compendio y herramientas de mesa (personajes y mapas).', en: 'Extraction/parse pipeline with Zod validation, Next.js app with i18n, sheets linked to the compendium, and table tools (characters and maps).' },
-          github: 'https://github.com/darkyuyo/dnd-compendium',
+          demo: 'https://dnd-compendium-psi.vercel.app/',
         },
         {
           name: 'Arsis — VR',

@@ -1,48 +1,58 @@
-﻿import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+﻿import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import Background from './components/layout/Background'
 import Shelf from './components/layout/Shelf'
-import BookOpen from './components/book/BookOpen'
 import LanguageToggle from './components/ui/LanguageToggle'
 import AudioPlayer from './components/ui/AudioPlayer'
+
+// The open book (and every section inside it) is only needed after a click,
+// so it lives in its own chunk that is prefetched once the page is idle.
+const loadBookOpen = () => import('./components/book/BookOpen')
+const BookOpen = lazy(loadBookOpen)
 
 export default function App() {
   const [activeBook, setActiveBook] = useState<string | null>(null)
   const hideUI = !!activeBook
+  const close = useCallback(() => setActiveBook(null), [])
+
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
+    idle(() => void loadBookOpen())
+  }, [])
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
-      <Background />
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
+          <Background />
 
-      <LanguageToggle hidden={hideUI} />
-      <AudioPlayer hidden={hideUI} />
+          <LanguageToggle hidden={hideUI} />
+          <AudioPlayer hidden={hideUI} />
 
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          transition: 'filter 0.35s, opacity 0.35s',
-          filter: activeBook ? 'blur(2px)' : 'none',
-          opacity: activeBook ? 0.4 : 1,
-          pointerEvents: activeBook ? 'none' : 'auto',
-        }}
-      >
-        <Shelf onBookClick={setActiveBook} />
-      </div>
+          <main
+            aria-hidden={hideUI || undefined}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transition: 'opacity 0.35s',
+              opacity: activeBook ? 0.35 : 1,
+              pointerEvents: activeBook ? 'none' : 'auto',
+            }}
+          >
+            <Shelf onBookClick={setActiveBook} onBookIntent={loadBookOpen} />
+          </main>
 
-      <AnimatePresence>
-        {activeBook && (
-          <BookOpen
-            key={activeBook}
-            bookId={activeBook}
-            onClose={() => setActiveBook(null)}
-          />
-        )}
-      </AnimatePresence>
-    </div>
+          <Suspense fallback={null}>
+            <AnimatePresence>
+              {activeBook && <BookOpen key={activeBook} bookId={activeBook} onClose={close} />}
+            </AnimatePresence>
+          </Suspense>
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   )
 }

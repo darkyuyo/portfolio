@@ -13,6 +13,7 @@ const es = {
     viewDemo: 'Ver sitio',
     viewStore: 'Google Play',
     intro: 'Elige un libro para conocer mi historia como desarrollador.',
+    role: 'Desarrollador Full Stack',
   },
   books: {
     about: {

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent } from '../../data/books'
 
@@ -19,7 +19,7 @@ export default function EducationSection({ content }: Props) {
       </div>
 
       {content.items.map((item, i) => (
-        <motion.div
+        <m.div
           key={item.institution}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -50,7 +50,7 @@ export default function EducationSection({ content }: Props) {
           <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: '0.88rem', color: 'rgba(60,34,20,0.75)' }}>
             {item.institution}
           </p>
-        </motion.div>
+        </m.div>
       ))}
     </div>
   )

@@ -2,8 +2,8 @@
 
 /* ── Design tokens ──────────────────────────────────────── */
 :root {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
 
   /* Palette */
   --color-bg-library: #1a1208;
@@ -77,8 +77,52 @@ html, body, #root {
 .book-scroll::-webkit-scrollbar-track { background: transparent; }
 .book-scroll::-webkit-scrollbar-thumb { background: var(--color-gold-muted); border-radius: 2px; }
 
+/* ── Shared UI ─────────────────────────────────────────── */
+.glass-pill {
+  background: rgba(26,18,8,0.72);
+  border: 1px solid rgba(201,162,39,0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.lang-btn:not([aria-pressed="true"]):hover { color: var(--color-text-light) !important; background: rgba(201,162,39,0.1) !important; }
+
+.book-spine { transition: filter 0.25s ease, box-shadow 0.25s ease; }
+.book-spine:hover, .book-spine:focus-visible { filter: brightness(1.12) saturate(1.05); }
+.book-spine:focus-visible {
+  outline: 2px solid var(--color-gold-accent);
+  outline-offset: 3px;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-gold-accent);
+  outline-offset: 2px;
+}
+
+.project-link { transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.project-link:hover { background: rgba(201,162,39,0.3) !important; border-color: rgba(201,162,39,0.7) !important; }
+
+.contact-link { transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.contact-link:hover { background: rgba(255,250,235,0.85) !important; border-color: rgba(201,162,39,0.55) !important; transform: translateX(2px); }
+
+.page-nav-btn { transition: background 0.2s, color 0.2s; border-radius: 999px; }
+.page-nav-btn:not(:disabled):hover { background: rgba(92,58,30,0.08) !important; }
+
+/* Subtle paper grain on the pages */
+.paper {
+  background-color: var(--color-page-cream);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(255,250,235,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 100% 100%, rgba(160,120,60,0.12) 0%, transparent 55%);
+}
+
 /* ── Selection color ───────────────────────────────────── */
 ::selection { background: var(--color-gold-accent); color: #1a1208; }
+
+@media (prefers-reduced-motion: reduce) {
+  .particle { animation: none; opacity: 0.25; }
+  .book-spine { transition: none; }
+}
 
 @media (max-width: 767px) {
   .book-scroll h2 {

@@ -1,23 +1,27 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useViewport } from '../../hooks/useIsMobile'
+
+const LANGS = [
+  { code: 'es', label: 'Español' },
+  { code: 'en', label: 'English' },
+] as const
 
 export default function LanguageToggle({ hidden }: { hidden?: boolean }) {
   const { i18n } = useTranslation()
   const { isMobile } = useViewport()
   const currentLang = i18n.language
 
-  const toggle = () => {
-    i18n.changeLanguage(currentLang === 'en' ? 'es' : 'en')
-  }
-
   if (hidden) return null
 
   return (
-    <motion.div
+    <m.div
+      role="group"
+      aria-label="Language"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5, duration: 0.4 }}
+      className="glass-pill"
       style={{
         position: 'fixed',
         top: 'max(12px, env(safe-area-inset-top, 0px))',
@@ -25,58 +29,40 @@ export default function LanguageToggle({ hidden }: { hidden?: boolean }) {
         zIndex: 30,
         display: 'flex',
         alignItems: 'center',
-        background: 'rgba(26,18,8,0.85)',
-        border: '1px solid rgba(201,162,39,0.55)',
-        borderRadius: '4px',
-        overflow: 'hidden',
-        backdropFilter: 'blur(8px)',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,162,39,0.1)',
+        padding: 4,
+        gap: 2,
+        borderRadius: 999,
       }}
     >
-      {(['es', 'en'] as const).map((lang) => {
-        const isActive = currentLang === lang
+      {LANGS.map(({ code, label }) => {
+        const isActive = currentLang === code
         return (
-          <motion.button
-            key={lang}
-            onClick={toggle}
-            whileHover={!isActive ? { background: 'rgba(201,162,39,0.12)' } : {}}
-            whileTap={{ scale: 0.95 }}
-            aria-label={`Switch to ${lang === 'en' ? 'English' : 'Español'}`}
+          <button
+            key={code}
+            type="button"
+            onClick={() => !isActive && i18n.changeLanguage(code)}
+            aria-pressed={isActive}
+            aria-label={label}
+            className="lang-btn"
             style={{
               fontFamily: 'var(--font-serif)',
               fontStyle: 'italic',
               fontSize: isMobile ? '0.78rem' : '0.85rem',
               letterSpacing: '0.1em',
-              padding: isMobile ? '7px 12px' : '8px 16px',
+              padding: isMobile ? '6px 12px' : '6px 14px',
               cursor: isActive ? 'default' : 'pointer',
               border: 'none',
-              background: isActive ? 'rgba(201,162,39,0.22)' : 'transparent',
-              color: isActive ? 'var(--color-gold-accent)' : 'rgba(245,230,200,0.4)',
+              borderRadius: 999,
+              background: isActive ? 'rgba(201,162,39,0.24)' : 'transparent',
+              color: isActive ? 'var(--color-gold-accent)' : 'rgba(245,230,200,0.5)',
               fontWeight: isActive ? 700 : 400,
               transition: 'color 0.2s, background 0.2s',
-              position: 'relative',
             }}
           >
-            {lang.toUpperCase()}
-            {isActive && (
-              <motion.span
-                layoutId="lang-indicator"
-                style={{
-                  position: 'absolute',
-                  bottom: '5px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '16px',
-                  height: '2px',
-                  background: 'var(--color-gold-accent)',
-                  borderRadius: '1px',
-                  display: 'block',
-                }}
-              />
-            )}
-          </motion.button>
+            {code.toUpperCase()}
+          </button>
         )
       })}
-    </motion.div>
+    </m.div>
   )
 }

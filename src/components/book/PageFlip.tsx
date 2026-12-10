@@ -1,6 +1,6 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useViewport } from '../../hooks/useIsMobile'
 
@@ -25,6 +25,22 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
     setCurrentPage(next)
   }
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target?.tagName === 'INPUT') return
+      if (e.key === 'ArrowRight' && currentPage < totalPages - 1) {
+        setDirection(1)
+        setCurrentPage(currentPage + 1)
+      } else if (e.key === 'ArrowLeft' && currentPage > 0) {
+        setDirection(-1)
+        setCurrentPage(currentPage - 1)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [currentPage, totalPages])
+
   const pageVariants = {
     enter: (d: number) => ({ rotateY: d > 0 ? 90 : -90, opacity: 0 }),
     center: { rotateY: 0, opacity: 1 },
@@ -38,7 +54,7 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
         style={{ flex: 1, minHeight: 0, position: 'relative', overflow: 'hidden' }}
       >
         <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
+          <m.div
             key={currentPage}
             custom={direction}
             variants={pageVariants}
@@ -61,7 +77,7 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
             >
               {pages[currentPage]}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -81,7 +97,10 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
             flexShrink: 0,
           }}
         >
-          <motion.button
+          <m.button
+            type="button"
+            className="page-nav-btn"
+            aria-label={t('ui.prev')}
             onClick={() => canPrev && goTo(currentPage - 1, -1)}
             disabled={!canPrev}
             whileHover={canPrev ? { x: -2 } : {}}
@@ -94,30 +113,61 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
               border: 'none',
               cursor: canPrev ? 'pointer' : 'default',
               letterSpacing: '0.05em',
-              padding: isMobile ? '8px 4px' : '4px 8px',
+              padding: isMobile ? '8px 10px' : '6px 12px',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
               minWidth: isMobile ? 72 : undefined,
             }}
           >
-            {`<- ${t('ui.prev')}`}
-          </motion.button>
+            <span aria-hidden style={{ fontSize: '1.1em', lineHeight: 1 }}>←</span>
+            {!isMobile && t('ui.prev')}
+          </m.button>
 
-          <span
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: isMobile ? '0.74rem' : '0.84rem',
-              color: 'rgba(92,58,30,0.6)',
-              letterSpacing: '0.08em',
-              textAlign: 'center',
-              flexShrink: 0,
-            }}
+          <div
+            role="status"
+            aria-label={`${t('ui.page')} ${currentPage + 1} ${t('ui.of')} ${totalPages}`}
+            style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}
           >
-            {`${t('ui.page')} ${currentPage + 1} ${t('ui.of')} ${totalPages}`}
-          </span>
+            {totalPages <= 8 && (
+              <div style={{ display: 'flex', gap: 6 }} aria-hidden>
+                {pages.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => i !== currentPage && goTo(i, i > currentPage ? 1 : -1)}
+                    style={{
+                      width: i === currentPage ? 18 : 6,
+                      height: 6,
+                      padding: 0,
+                      border: 'none',
+                      borderRadius: 999,
+                      cursor: 'pointer',
+                      background: i === currentPage ? bookColor : 'rgba(92,58,30,0.25)',
+                      transition: 'width 0.3s ease, background 0.3s ease',
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: isMobile ? '0.72rem' : '0.78rem',
+                color: 'rgba(92,58,30,0.6)',
+                letterSpacing: '0.08em',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {`${currentPage + 1} / ${totalPages}`}
+            </span>
+          </div>
 
-          <motion.button
+          <m.button
+            type="button"
+            className="page-nav-btn"
+            aria-label={t('ui.next')}
             onClick={() => canNext && goTo(currentPage + 1, 1)}
             disabled={!canNext}
             whileHover={canNext ? { x: 2 } : {}}
@@ -130,7 +180,7 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
               border: 'none',
               cursor: canNext ? 'pointer' : 'default',
               letterSpacing: '0.05em',
-              padding: isMobile ? '8px 4px' : '4px 8px',
+              padding: isMobile ? '8px 10px' : '6px 12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-end',
@@ -138,8 +188,9 @@ export default function PageFlip({ pages, bookColor }: PageFlipProps) {
               minWidth: isMobile ? 72 : undefined,
             }}
           >
-            {`${t('ui.next')} ->`}
-          </motion.button>
+            {!isMobile && t('ui.next')}
+            <span aria-hidden style={{ fontSize: '1.1em', lineHeight: 1 }}>→</span>
+          </m.button>
         </div>
       )}
     </div>

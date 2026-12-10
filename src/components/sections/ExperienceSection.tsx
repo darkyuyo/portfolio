@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent } from '../../data/books'
 
@@ -23,7 +23,7 @@ export default function ExperienceSection({ content }: Props) {
         <div style={{ position: 'absolute', left: '7px', top: '8px', bottom: '8px', width: '1px', background: 'rgba(92,58,30,0.3)' }} />
 
         {content.items.map((item, i) => (
-          <motion.div
+          <m.div
             key={item.company}
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
@@ -61,7 +61,7 @@ export default function ExperienceSection({ content }: Props) {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>

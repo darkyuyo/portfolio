@@ -13,6 +13,7 @@ const en = {
     viewDemo: 'Visit site',
     viewStore: 'Google Play',
     intro: 'Choose a book to explore my story as a developer.',
+    role: 'Full Stack Developer',
   },
   books: {
     about: {

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { BOOKS, type Book } from '../../data/books'
 import BookSpine, { BOOK_HEIGHT_MAP, SPINE_WIDTH_FACTOR } from '../book/BookSpine'
@@ -6,6 +6,7 @@ import { useViewport } from '../../hooks/useIsMobile'
 
 type ShelfProps = {
   onBookClick: (bookId: string) => void
+  onBookIntent?: () => void
 }
 
 const BOOK_GAP = 4
@@ -64,6 +65,7 @@ function ShelfRow({
   books,
   startIndex,
   onBookClick,
+  onBookIntent,
   widthScale,
   heightScale,
   rowPadX,
@@ -71,6 +73,7 @@ function ShelfRow({
   books: Book[]
   startIndex: number
   onBookClick: (bookId: string) => void
+  onBookIntent?: () => void
   widthScale: number
   heightScale: number
   rowPadX: number
@@ -94,6 +97,7 @@ function ShelfRow({
             book={book}
             index={startIndex + index}
             onClick={() => onBookClick(book.id)}
+            onIntent={onBookIntent}
             widthScale={widthScale}
             heightScale={heightScale}
           />
@@ -104,7 +108,7 @@ function ShelfRow({
   )
 }
 
-export default function Shelf({ onBookClick }: ShelfProps) {
+export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
   const { t } = useTranslation()
   const { width, height, isMobile, isShort } = useViewport()
 
@@ -115,7 +119,7 @@ export default function Shelf({ onBookClick }: ShelfProps) {
 
   const padTop = isMobile ? 84 : 72
   const padBottom = isMobile ? 28 : 88
-  const introSpace = isMobile ? 64 : 72
+  const introSpace = isMobile ? (isShort ? 64 : 160) : isShort ? 96 : 150
   const rowPadX = isMobile ? 10 : ROW_PADDING_X
   const availableW = Math.max(240, width - (isMobile ? 12 : 32))
   const availableH = Math.max(160, height - padTop - padBottom - introSpace)
@@ -160,11 +164,49 @@ export default function Shelf({ onBookClick }: ShelfProps) {
         overflow: 'hidden',
       }}
     >
-      <motion.p
+      {!isShort || !isMobile ? (
+        <m.header
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          style={{ textAlign: 'center', marginBottom: isMobile ? 10 : 14 }}
+        >
+          <h1
+            style={{
+              margin: 0,
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 700,
+              fontSize: isMobile ? 'clamp(1.6rem, 8vw, 2.1rem)' : isShort ? '2rem' : 'clamp(2.2rem, 4vw, 3rem)',
+              lineHeight: 1.1,
+              color: 'var(--color-text-light)',
+              letterSpacing: '0.01em',
+              textShadow: '0 2px 18px rgba(201,162,39,0.18)',
+            }}
+          >
+            Alfredo Llanos
+          </h1>
+          <p
+            style={{
+              margin: '8px 0 0',
+              fontFamily: 'var(--font-sans)',
+              fontSize: isMobile ? '0.68rem' : '0.76rem',
+              fontWeight: 600,
+              letterSpacing: '0.32em',
+              textTransform: 'uppercase',
+              color: 'var(--color-gold-accent)',
+            }}
+          >
+            {t('ui.role')}
+          </p>
+        </m.header>
+      ) : null}
+
+      <m.p
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
         style={{
+          margin: 0,
           color: 'var(--color-text-muted)',
           fontFamily: 'var(--font-serif)',
           fontStyle: 'italic',
@@ -178,9 +220,9 @@ export default function Shelf({ onBookClick }: ShelfProps) {
         }}
       >
         {t('ui.intro')}
-      </motion.p>
+      </m.p>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -198,12 +240,13 @@ export default function Shelf({ onBookClick }: ShelfProps) {
             books={books}
             startIndex={rowIndex === 0 ? 0 : rows[0].length}
             onBookClick={onBookClick}
+            onBookIntent={onBookIntent}
             widthScale={widthScale}
             heightScale={heightScale}
             rowPadX={rowPadX}
           />
         ))}
-      </motion.div>
+      </m.div>
     </div>
   )
 }

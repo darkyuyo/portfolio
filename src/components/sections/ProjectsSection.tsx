@@ -1,7 +1,21 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BookContent, Project } from '../../data/books'
 import { useIsMobile } from '../../hooks/useIsMobile'
+
+const LINK_STYLE = {
+  fontSize: '0.7rem',
+  padding: '3px 10px',
+  background: 'rgba(201,162,39,0.15)',
+  border: '1px solid rgba(201,162,39,0.45)',
+  borderRadius: 999,
+  color: '#3a2208',
+  textDecoration: 'none',
+  fontFamily: 'var(--font-sans)',
+  fontWeight: 600,
+  letterSpacing: '0.04em',
+  whiteSpace: 'nowrap',
+} as const
 
 type Props = {
   content: Extract<BookContent, { type: 'projects' }> | Extract<BookContent, { type: 'experimental' }>
@@ -13,7 +27,7 @@ function ProjectCard({ project, index, bookKey }: { project: Project; index: num
   const lang = (i18n.language === 'es' ? 'es' : 'en') as 'es' | 'en'
   const isMobile = useIsMobile()
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.4 }}
@@ -32,8 +46,13 @@ function ProjectCard({ project, index, bookKey }: { project: Project; index: num
         </h3>
         <div style={{ display: 'flex', gap: '6px' }}>
           {project.demo && (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.68rem', padding: '2px 8px', background: 'rgba(201,162,39,0.15)', border: '1px solid rgba(201,162,39,0.4)', borderRadius: '2px', color: '#3a2208', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.06em' }}>
-              {t(project.demo.includes('play.google.com') ? 'ui.viewStore' : 'ui.viewDemo')}
+            <a className="project-link" href={project.demo} target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
+              {t(project.demo.includes('play.google.com') ? 'ui.viewStore' : 'ui.viewDemo')} ↗
+            </a>
+          )}
+          {project.github && (
+            <a className="project-link" href={project.github} target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
+              {t('ui.viewGithub')} ↗
             </a>
           )}
         </div>
@@ -66,7 +85,7 @@ function ProjectCard({ project, index, bookKey }: { project: Project; index: num
           <p style={{ fontSize: '0.75rem', color: '#3a2a1a', lineHeight: 1.5 }}>{project.solution[lang]}</p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
