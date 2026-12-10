@@ -127,6 +127,8 @@ export const BOOKS: Book[] = [
           category: { es: 'Backend', en: 'Backend' },
           skills: [
             'Node.js',
+            'NestJS',
+            'TypeORM',
             'Fastify',
             'Express',
             'Ruby on Rails',
@@ -186,6 +188,8 @@ export const BOOKS: Book[] = [
             'GitHub Actions',
             'CircleCI',
             'Mercado Pago',
+            'Flow',
+            'Brevo',
             'Fintoc',
             'Google Calendar / Meet API',
             'Transbank',
@@ -257,6 +261,13 @@ export const BOOKS: Book[] = [
     content: {
       type: 'projects',
       items: [
+        {
+          name: 'C13 Hub · Canal 13',
+          stack: ['NestJS', 'TypeScript', 'TypeORM', 'PostgreSQL', 'React', 'shadcn/ui'],
+          description: { es: 'Hub de ventas y facturación de las suscripciones digitales de Canal 13: recibe los pagos de Flow y Mercado Pago, entrega boletas y notas de crédito a la facturación del canal, envía la boleta al cliente por correo y ofrece un panel con roles para seguir ventas y pedir reembolsos.', en: 'Sales and invoicing hub for Canal 13’s digital subscriptions: ingests Flow and Mercado Pago payments, hands receipts and credit notes to the channel’s invoicing system, emails the receipt to the customer and provides a role-based panel to track sales and request refunds.' },
+          challenge: { es: 'Que ningún pago se pierda ni se registre dos veces, aunque las pasarelas avisen tarde, repitan avisos o el hub esté caído, y que cada venta llegue a facturarse una sola vez con su folio.', en: 'Making sure no payment is lost or recorded twice, even when gateways notify late, repeat notifications or the hub is down, and that each sale is invoiced exactly once with its folio.' },
+          solution: { es: 'Webhook de Flow con cola y reintentos con espera creciente, consulta periódica a Mercado Pago con ventana de recuperación, API con acuse idempotente para el job de facturación, notas de crédito por reembolsos y contracargos, cola de correos con Brevo y tests e2e contra Postgres.', en: 'Flow webhook with a queue and exponential-backoff retries, periodic Mercado Pago polling with a catch-up window, an API with idempotent acknowledgements for the invoicing job, credit notes for refunds and chargebacks, a Brevo email queue and e2e tests against Postgres.' },
+        },
         {
           name: 'LicitaWin',
           stack: ['Vue 3', 'TypeScript', 'Fastify', 'Pinia', 'Tailwind', 'OpenAI', 'Perplexity'],
