@@ -47,7 +47,7 @@ function ProjectCard({ project, index, bookKey }: { project: Project; index: num
         <div style={{ display: 'flex', gap: '6px' }}>
           {project.demo && (
             <a className="project-link" href={project.demo} target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
-              {t(project.demo.includes('play.google.com') ? 'ui.viewStore' : 'ui.viewDemo')} ↗
+              {t(project.demo.includes('play.google.com') ? 'ui.viewStore' : project.demo.includes('itch.io') ? 'ui.viewGame' : 'ui.viewDemo')} ↗
             </a>
           )}
           {project.github && (

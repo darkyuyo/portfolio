@@ -376,6 +376,7 @@ export const BOOKS: Book[] = [
           description: { es: 'Prototipo jugable de titulación alineado a criterios de fondo cultural: mecánicas, narrativa y producción mínima para demostrar el concepto en jurado y demo pública.', en: 'Playable graduation prototype aligned with cultural-fund criteria: mechanics, narrative and minimal production to prove the concept in jury and public demo.' },
           challenge: { es: 'Alcance académico vs. calidad de demo: evitar feature creep y aún así entregar un loop completo y legible.', en: 'Academic scope vs. demo quality: avoid feature creep while still shipping a complete, readable game loop.' },
           solution: { es: 'Vertical slice ágil (un nivel/loop núcleo primero), priorización de feel y claridad de controles antes de contenido secundario.', en: 'Agile vertical slice (one core level/loop first), prioritizing feel and control clarity before secondary content.' },
+          demo: 'https://darkyuyo.itch.io/lil-dancers',
         },
       ],
     },

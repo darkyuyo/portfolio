@@ -12,6 +12,7 @@ const en = {
     viewGithub: 'GitHub',
     viewDemo: 'Visit site',
     viewStore: 'Google Play',
+    viewGame: 'Play on itch.io',
     intro: 'Choose a book to explore my story as a developer.',
     role: 'Full Stack Developer',
   },
