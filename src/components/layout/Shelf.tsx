@@ -1,7 +1,8 @@
 import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { BOOKS, type Book } from '../../data/books'
-import BookSpine, { BOOK_HEIGHT_MAP, SPINE_WIDTH_FACTOR } from '../book/BookSpine'
+import BookSpine from '../book/BookSpine'
+import { BOOK_HEIGHT_MAP, SPINE_WIDTH_FACTOR, maxTitleSize, spineMetrics } from '../book/spineLayout'
 import { useViewport } from '../../hooks/useIsMobile'
 
 type ShelfProps = {
@@ -69,6 +70,7 @@ function ShelfRow({
   widthScale,
   heightScale,
   rowPadX,
+  titleSize,
 }: {
   books: Book[]
   startIndex: number
@@ -77,6 +79,7 @@ function ShelfRow({
   widthScale: number
   heightScale: number
   rowPadX: number
+  titleSize: number
 }) {
   return (
     <div style={{ position: 'relative' }}>
@@ -100,6 +103,7 @@ function ShelfRow({
             onIntent={onBookIntent}
             widthScale={widthScale}
             heightScale={heightScale}
+            titleSize={titleSize}
           />
         ))}
       </div>
@@ -118,8 +122,10 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
     : [BOOKS]
 
   const padTop = isMobile ? 84 : 72
-  const padBottom = isMobile ? 28 : 88
-  const introSpace = isMobile ? (isShort ? 64 : 160) : isShort ? 96 : 150
+  const padBottom = isMobile ? 12 : 88
+  // On phones with little height the intro line is dropped so the books stay tall.
+  const tight = isMobile && height < 760
+  const introSpace = isMobile ? (isShort ? 64 : tight ? 104 : 160) : isShort ? 96 : 150
   const rowPadX = isMobile ? 10 : ROW_PADDING_X
   const availableW = Math.max(240, width - (isMobile ? 12 : 32))
   const availableH = Math.max(160, height - padTop - padBottom - introSpace)
@@ -150,6 +156,13 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
   widthScale = Math.max(0.35, widthScale)
   heightScale = Math.max(0.38, heightScale)
 
+  // One title size for every spine: the largest that fits all of them.
+  const titleSize = Math.min(
+    ...BOOKS.map((book) =>
+      maxTitleSize(t(book.spine.titleKey as Parameters<typeof t>[0]), spineMetrics(book, widthScale, heightScale)),
+    ),
+  )
+
   return (
     <div
       className="flex flex-col items-center justify-center w-full h-full"
@@ -157,7 +170,9 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
         zIndex: 1,
         position: 'relative',
         paddingTop: `max(${padTop}px, calc(env(safe-area-inset-top, 0px) + 56px))`,
-        paddingBottom: `max(${padBottom}px, calc(env(safe-area-inset-bottom, 0px) + 64px))`,
+        paddingBottom: isMobile
+          ? `max(${padBottom}px, calc(env(safe-area-inset-bottom, 0px) + 16px))`
+          : `max(${padBottom}px, calc(env(safe-area-inset-bottom, 0px) + 64px))`,
         paddingLeft: 8,
         paddingRight: 8,
         boxSizing: 'border-box',
@@ -169,7 +184,7 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          style={{ textAlign: 'center', marginBottom: isMobile ? 10 : 14 }}
+          style={{ textAlign: 'center', marginBottom: tight ? 22 : isMobile ? 10 : 14 }}
         >
           <h1
             style={{
@@ -201,6 +216,7 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
         </m.header>
       ) : null}
 
+      {!tight && (
       <m.p
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -221,6 +237,7 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
       >
         {t('ui.intro')}
       </m.p>
+      )}
 
       <m.div
         initial={{ opacity: 0, y: 40 }}
@@ -244,6 +261,7 @@ export default function Shelf({ onBookClick, onBookIntent }: ShelfProps) {
             widthScale={widthScale}
             heightScale={heightScale}
             rowPadX={rowPadX}
+            titleSize={titleSize}
           />
         ))}
       </m.div>

@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { Book } from '../../data/books'
+import { spineMetrics, titleLines } from './spineLayout'
 
 type BookSpineProps = {
   book: Book
@@ -9,20 +10,8 @@ type BookSpineProps = {
   onIntent?: () => void
   widthScale?: number
   heightScale?: number
+  titleSize: number
 }
-
-export const BOOK_HEIGHT_MAP: Record<string, number> = {
-  about: 290,
-  stack: 315,
-  experience: 285,
-  projects: 340,
-  experimental: 278,
-  education: 288,
-  courses: 272,
-  contact: 294,
-}
-
-export const SPINE_WIDTH_FACTOR = 1.35
 
 export default function BookSpine({
   book,
@@ -31,14 +20,14 @@ export default function BookSpine({
   onIntent,
   widthScale = 1,
   heightScale = 1,
+  titleSize,
 }: BookSpineProps) {
   const { t } = useTranslation()
-  const height = Math.round((BOOK_HEIGHT_MAP[book.id] ?? 230) * heightScale)
-  const width = Math.max(36, Math.round(book.spine.thickness * SPINE_WIDTH_FACTOR * widthScale))
   const title = t(book.spine.titleKey as Parameters<typeof t>[0])
-  const compact = heightScale < 0.85 || widthScale < 0.9
-  const titleSize = compact ? '0.72rem' : '0.85rem'
+  const metrics = spineMetrics(book, widthScale, heightScale)
+  const { height, width, compact } = metrics
   const romanSize = compact ? '0.64rem' : '0.75rem'
+  const lines = titleLines(title, metrics, titleSize)
 
   return (
     <m.button
@@ -109,16 +98,18 @@ export default function BookSpine({
       <span
         style={{
           fontFamily: 'var(--font-serif)',
-          fontSize: titleSize,
+          fontSize: `${titleSize}px`,
           fontWeight: 600,
           color: 'rgba(255,255,255,0.92)',
-          letterSpacing: compact ? '0.06em' : '0.12em',
+          letterSpacing: `${metrics.letterSpacing}em`,
           textTransform: 'uppercase',
           writingMode: 'vertical-rl',
           transform: 'rotate(180deg)',
-          lineHeight: 1,
+          lineHeight: lines > 1 ? 1.15 : 1,
+          maxHeight: `${metrics.available}px`,
+          textAlign: 'center',
           textShadow: '0 1px 3px rgba(0,0,0,0.5)',
-          whiteSpace: 'nowrap',
+          whiteSpace: lines > 1 ? 'normal' : 'nowrap',
         }}
       >
         {title}
