@@ -3,439 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CV — Alfredo Llanos</title>
+  <title>CV — Alfredo Llanos — Desarrollador Full Stack</title>
+  <meta name="author" content="Alfredo Llanos" />
+  <meta name="description" content="Currículum de Alfredo Llanos, Ingeniero Civil Informático y Desarrollador Full Stack." />
+  <link rel="icon" type="image/png" href="/favicon-32.png" />
   <style>
     :root {
-      --sidebar: #ebe4f4;
-      --sidebar-ink: #3a2a55;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --line: #d4cce0;
-      --accent: #5b4a7a;
+      --ink: #1c2430;
+      --body: #333c49;
+      --muted: #5d6877;
+      --line: #cfd6df;
+      --accent: #1f3f66;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
-      background: #e8e8e8;
-      line-height: 1.42;
-      font-size: 10pt;
+      font-size: 8.9pt;
+      line-height: 1.4;
+      color: var(--body);
+      background: #e6e9ed;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
+
+    a { color: inherit; text-decoration: none; }
+    strong { color: var(--ink); font-weight: 600; }
+    ul { list-style: none; }
 
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 10;
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
-      padding: 14px;
-      background: #1a1a1a;
+      padding: 12px;
+      background: var(--ink);
     }
 
     .toolbar a,
     .toolbar button {
-      appearance: none;
-      border: 0;
-      cursor: pointer;
-      text-decoration: none;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 10px 18px;
+      font: 600 14px/1 "Segoe UI", Arial, sans-serif;
+      padding: 11px 18px;
+      border: 1px solid #fff;
       border-radius: 6px;
-      color: #1a1a1a;
-      background: #f5e6c8;
+      cursor: pointer;
+      color: var(--ink);
+      background: #fff;
     }
 
-    .toolbar a.secondary,
-    .toolbar button.secondary {
-      background: transparent;
-      color: #f5e6c8;
-      border: 1px solid #f5e6c8;
-    }
+    .toolbar button { color: #fff; background: transparent; }
 
     .page {
       width: 210mm;
-      height: 297mm;
-      margin: 18px auto;
+      min-height: 297mm;
+      margin: 20px auto;
+      padding: 11mm 15mm 9mm;
       background: #fff;
-      display: grid;
-      grid-template-columns: 64mm 1fr;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(28, 36, 48, 0.16);
     }
 
-    .sidebar {
-      background: var(--sidebar);
-      color: var(--sidebar-ink);
-      padding: 13mm 8mm 11mm;
+    /* Encabezado */
+    h1 { font-size: 23pt; font-weight: 700; line-height: 1.1; color: var(--ink); }
+    .role { margin-top: 2px; font-size: 11.5pt; font-weight: 600; color: var(--accent); }
+    .contact {
       display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .main {
-      padding: 12mm 10mm 10mm 9mm;
-    }
-
-    .side-block { margin-bottom: 15px; }
-
-    .side-title {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 7px;
-      color: var(--accent);
-    }
-
-    .side-block p,
-    .side-block li {
-      font-size: 0.76rem;
-      line-height: 1.45;
-    }
-
-    .side-block ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .contact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      margin-bottom: 8px;
-      font-size: 0.74rem;
-      word-break: break-word;
-    }
-
-    .contact-item a {
-      color: var(--sidebar-ink);
-      text-decoration: none;
-    }
-
-    .contact-item span.label {
-      font-weight: 700;
-      font-size: 0.64rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
-
-    .edu-school { font-weight: 700; font-size: 0.76rem; }
-    .edu-degree { font-size: 0.72rem; margin: 3px 0; }
-    .edu-dates { font-size: 0.68rem; opacity: 0.75; }
-
-    .course-item {
-      margin-bottom: 8px;
-      font-size: 0.72rem;
-      line-height: 1.4;
-    }
-
-    .course-item strong { display: block; }
-
-    .header h1 {
-      font-size: 1.7rem;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-      margin-bottom: 3px;
-    }
-
-    .header .role {
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 9px;
-    }
-
-    .summary {
-      font-size: 0.84rem;
-      color: #333;
-      margin-bottom: 13px;
-      line-height: 1.45;
-    }
-
-    .section-title {
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 700;
-      border-bottom: 1.5px solid var(--line);
-      padding-bottom: 4px;
-      margin: 0 0 9px;
-      color: var(--accent);
-    }
-
-    .job { margin-bottom: 11px; }
-
-    .job-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: baseline;
       flex-wrap: wrap;
-    }
-
-    .job-title {
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-    }
-
-    .job-dates {
-      font-size: 0.7rem;
+      gap: 1px 13px;
+      margin-top: 6px;
+      font-size: 8.3pt;
       color: var(--muted);
-      white-space: nowrap;
     }
 
-    .job-company {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin: 1px 0 4px;
-    }
+    .break { flex-basis: 100%; height: 0; }
 
-    .job ul {
-      margin-left: 1.1em;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .job li {
-      font-size: 0.76rem;
-      color: #2a2a2a;
-    }
-
-    .project {
-      margin-bottom: 9px;
-    }
-
-    .project-name {
+    /* Secciones */
+    section { margin-top: 9px; }
+    h2 {
+      margin-bottom: 5px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 10.5pt;
       font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .project-name a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(91, 74, 122, 0.35);
-    }
-
-    .project-tech {
-      font-size: 0.66rem;
       color: var(--accent);
-      margin: 2px 0 3px;
-      font-weight: 600;
     }
 
-    .project p {
-      font-size: 0.74rem;
-      color: #2a2a2a;
-      line-height: 1.4;
+    .entry + .entry { margin-top: 6px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    h3 { font-size: 9.6pt; font-weight: 700; color: var(--ink); }
+    h3 span { font-weight: 400; color: var(--muted); }
+    .aside { flex-shrink: 0; font-size: 8.4pt; color: var(--muted); }
+    a.aside { color: var(--accent); }
+    .tech { font-size: 8.3pt; color: var(--muted); }
+
+    .bullets { list-style: disc; padding-left: 13px; }
+    .bullets li { margin-top: 1.5px; }
+    .bullets li::marker { color: var(--accent); font-size: 0.8em; }
+
+    .skills { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
+    .skills dt { font-weight: 600; color: var(--ink); }
+
+    .columns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+    .columns section { min-width: 0; }
+
+    @media screen and (max-width: 820px) {
+      body { font-size: 15px; background: #fff; }
+      .page { width: auto; min-height: 0; margin: 0; padding: 24px 18px 32px; box-shadow: none; }
+      h1 { font-size: 30px; }
+      .role { font-size: 17px; }
+      h2 { font-size: 18px; }
+      h3 { font-size: 16px; }
+      .contact, .aside, .tech { font-size: 14px; }
+      section { margin-top: 22px; }
+      .entry + .entry { margin-top: 16px; }
+      .head { flex-wrap: wrap; gap: 0 12px; }
+      .columns, .skills { grid-template-columns: 1fr; gap: 0; }
+      .skills dd { margin-bottom: 8px; }
     }
 
     @media print {
+      @page { size: A4; margin: 0; }
       body { background: #fff; }
-      .toolbar { display: none !important; }
-      .page {
-        margin: 0;
-        box-shadow: none;
-        width: 210mm;
-        height: 297mm;
-      }
-      @page {
-        size: A4;
-        margin: 0;
-      }
+      .toolbar { display: none; }
+      .page { margin: 0; min-height: 0; box-shadow: none; }
+      .entry { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
+  <nav class="toolbar">
     <a href="./Alfredo-Llanos-CV.pdf" download="Alfredo-Llanos-CV.pdf">Descargar PDF</a>
-    <button class="secondary" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
-  </div>
+    <button type="button" onclick="window.print()">Imprimir</button>
+  </nav>
 
-  <article class="page">
-    <aside class="sidebar">
-      <div class="side-block">
-        <h2 class="side-title">Perfil</h2>
-        <p>
-          Ingeniero Civil Informático. Me interesa aprender de forma continua,
-          trabajar en equipo con claridad y que lo que se entrega se pueda mantener.
-          Trabajo frontend, backend y cloud, y me acomodo al stack que pida cada proyecto.
-        </p>
-      </div>
+  <main class="page">
+    <header>
+      <h1>Alfredo Llanos</h1>
+      <p class="role">Ingeniero Civil Informático · Desarrollador Full Stack</p>
+      <address class="contact" style="font-style: normal">
+        <a href="mailto:alfredo.llanos@sansano.usm.cl">alfredo.llanos@sansano.usm.cl</a>
+        <a href="tel:+56979508792">+56 9 7950 8792</a>
+        <span>Talagante, Chile</span>
+        <i class="break"></i>
+        <a href="https://alfredollanos.cl">alfredollanos.cl</a>
+        <a href="https://www.linkedin.com/in/alfredo-llanos">linkedin.com/in/alfredo-llanos</a>
+        <a href="https://github.com/darkyuyo">github.com/darkyuyo</a>
+      </address>
+    </header>
 
-      <div class="side-block">
-        <h2 class="side-title">Contacto</h2>
-        <div class="contact-item">
-          <span class="label">Email</span>
-          <a href="mailto:alfredo.llanos@sansano.usm.cl">alfredo.llanos@sansano.usm.cl</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">Teléfono</span>
-          <a href="tel:+56979508792">+56 9 7950 8792</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">Ubicación</span>
-          <span>Talagante, Chile</span>
-        </div>
-        <div class="contact-item">
-          <span class="label">LinkedIn</span>
-          <a href="https://www.linkedin.com/in/alfredo-llanos">linkedin.com/in/alfredo-llanos</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">GitHub</span>
-          <a href="https://github.com/darkyuyo">github.com/darkyuyo</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">Portfolio</span>
-          <a href="https://alfredollanos.cl">alfredollanos.cl</a>
-        </div>
-      </div>
+    <section>
+      <h2>Perfil</h2>
+      <p>Desarrollador Full Stack con experiencia en productos web y móviles en producción, desde la conversación con el cliente y la arquitectura hasta el despliegue y el soporte. He trabajado en integraciones de pago, facturación, aplicaciones que funcionan sin conexión y herramientas con IA, para rubros como medios, compras públicas, agroindustria y educación.</p>
+    </section>
 
-      <div class="side-block">
-        <h2 class="side-title">Educación</h2>
-        <p class="edu-school">Universidad Técnica Federico Santa María</p>
-        <p class="edu-degree">Ingeniería Civil en Informática</p>
-        <p class="edu-dates">Mar 2018 – Sep 2024</p>
-      </div>
-
-      <div class="side-block">
-        <h2 class="side-title">Cursos</h2>
-        <div class="course-item">
-          <strong>Conceptos básicos de React</strong>
-          Meta · 2023
+    <section>
+      <h2>Experiencia</h2>
+      <div class="entry">
+        <div class="head">
+          <h3>Desarrollador Full Stack <span>· Blackend</span></h3>
+          <span class="aside">Feb 2025 – Presente</span>
         </div>
-        <div class="course-item">
-          <strong>React Avanzado</strong>
-          Meta · 2023
-        </div>
-      </div>
-
-      <div class="side-block">
-        <h2 class="side-title">Competencias</h2>
-        <ul>
-          <li><strong>Lenguajes:</strong> TypeScript, JavaScript, Python, Go / Golang, C#, Java</li>
-          <li><strong>Frontend:</strong> React, Next.js, Vue 3, React Native, Flutter, Tailwind</li>
-          <li><strong>Backend:</strong> Node.js, NestJS, Fastify, Express, FastAPI, Ruby on Rails</li>
-          <li><strong>Datos:</strong> PostgreSQL, MySQL, MongoDB, SQLite, Redis</li>
-          <li><strong>Cloud:</strong> AWS Amplify, Cognito, AppSync, S3, Lambda, Docker</li>
-          <li><strong>Otros:</strong> Unity, SAP, Git, Excel intermedio</li>
-          <li><strong>Idiomas:</strong> Español nativo · Inglés intermedio</li>
+        <ul class="bullets">
+          <li>Converso con los clientes para entender qué necesitan y lo convierto en requisitos y soluciones concretas.</li>
+          <li>Diseño la arquitectura, el modelo de datos y las API, y desarrollo tanto el backend como las interfaces web y móviles.</li>
+          <li>Integro pasarelas de pago, facturación, correo transaccional y servicios de IA.</li>
+          <li>Escribo pruebas automatizadas, configuro CI/CD y despliego en la nube, iOS y Android.</li>
+          <li>Mantengo las aplicaciones en producción: doy soporte a los usuarios, resuelvo incidencias y desarrollo mejoras.</li>
         </ul>
       </div>
-    </aside>
-
-    <section class="main">
-      <header class="header">
-        <h1>Alfredo Llanos</h1>
-        <p class="role">Full Stack Developer</p>
-      </header>
-
-      <h2 class="section-title">Experiencia</h2>
-
-      <div class="job">
-        <div class="job-head">
-          <p class="job-title">Desarrollador Full Stack</p>
-          <p class="job-dates">Feb 2025 – Presente</p>
+      <div class="entry">
+        <div class="head">
+          <h3>Consultor IT <span>· IBM, proyecto Carozzi</span></h3>
+          <span class="aside">Ene 2023 – Jul 2023</span>
         </div>
-        <p class="job-company">Blackend</p>
-        <ul>
-          <li>Desarrollo y mantención de apps productivas móvil y web.</li>
-          <li>Ciclo completo de producto: arquitectura, implementación y despliegue en iOS, Android y web.</li>
-          <li>Conversación con clientes para levantar requisitos y soporte a usuarios en producción.</li>
+        <ul class="bullets">
+          <li>Participé en la migración de versión de SAP: consistencia entre versiones, perfiles, roles y condiciones de contrato.</li>
         </ul>
       </div>
-
-      <div class="job">
-        <div class="job-head">
-          <p class="job-title">Consultor IT</p>
-          <p class="job-dates">Ene 2023 – Jul 2023</p>
+      <div class="entry">
+        <div class="head">
+          <h3>Desarrollador en práctica <span>· Melón</span></h3>
+          <span class="aside">Ene 2021 – Mar 2021</span>
         </div>
-        <p class="job-company">IBM S.A · Proyecto Carozzi</p>
-        <ul>
-          <li>Migración de versión SAP; consistencia de versiones, perfiles, roles y condiciones de contrato.</li>
+        <ul class="bullets">
+          <li>Revisé y diagramé procesos de negocio, y preparé documentos técnicos de entrega.</li>
         </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <p class="job-title">Desarrollador en Práctica</p>
-          <p class="job-dates">Ene 2021 – Mar 2021</p>
-        </div>
-        <p class="job-company">MELÓN S.A · Práctica Industrial</p>
-        <ul>
-          <li>Revisión y diagramación de procesos de negocio y documentos técnicos de entrega.</li>
-        </ul>
-      </div>
-
-      <h2 class="section-title">Proyectos</h2>
-
-      <div class="project">
-        <p class="project-name">C13 Hub · Canal 13</p>
-        <p class="project-tech">NestJS · TypeORM · PostgreSQL · React</p>
-        <p>Hub de ventas de suscripciones: pagos de Flow y Mercado Pago sin pérdidas ni duplicados, API idempotente de boletas y notas de crédito, correo con Brevo y panel con roles.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://licitawin.blackend.dev" target="_blank" rel="noopener">LicitaWin</a></p>
-        <p class="project-tech">Vue 3 · TypeScript · Fastify · Pinia · Tailwind · OpenAI · Perplexity</p>
-        <p>SaaS para cotizar Compras Ágiles en Mercado Público: búsqueda de oportunidades, precios de retail asistidos por IA, gestión de equipo y envío a mercadopublico.cl.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://play.google.com/store/apps/details?id=pro.checkview.checkview_go&amp;hl=es_419" target="_blank" rel="noopener">Checkview</a></p>
-        <p class="project-tech">Flutter · Amplify Gen 2 · AWS · Hive · GetX</p>
-        <p>App offline-first de inspección de calidad agrícola: reportes con defectos/mediciones, catálogos y sincronización al recuperar red.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://www.alisur.cl" target="_blank" rel="noopener">Alisur Formulator</a></p>
-        <p class="project-tech">Ruby on Rails · Vue.js · PostgreSQL · Sidekiq</p>
-        <p>Formulación nutricional multi-tenant de raciones (modelo CNCPS) con pedidos, pagos, inventario y calendario de producción.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name">Chiquitina</p>
-        <p class="project-tech">Ruby on Rails · PostgreSQL · ActionMailbox</p>
-        <p>Convierte solicitudes por correo en tickets trazables: parseo, enrutamiento y seguimiento.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://www.hereneo.cl" target="_blank" rel="noopener">Hereneo</a></p>
-        <p class="project-tech">Vue.js · Fastify · PostgreSQL</p>
-        <p>Marketplace de productos infantiles: catálogo, búsqueda, fichas y flujo de compra.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://play.google.com/store/apps/details?id=com.alfredollanos.Caliper&amp;hl=es_419" target="_blank" rel="noopener">Caliper</a></p>
-        <p class="project-tech">React Native · SQLite</p>
-        <p>Inventario forestal en campo: captura offline, parcelas/equipos y sync entre brigadas.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://play.google.com/store/apps/details?id=com.alfredollanos.academiar&amp;hl=es_419" target="_blank" rel="noopener">Academia R</a></p>
-        <p class="project-tech">React Native · Moodle API · TypeScript</p>
-        <p>E-learning móvil para Ripley: catálogo Moodle, progreso, contenidos y evaluaciones sin depender del campus web.</p>
-      </div>
-
-      <div class="project">
-        <p class="project-name"><a href="https://edumatchchile.cl" target="_blank" rel="noopener">EduMatch</a></p>
-        <p class="project-tech">Vue 3 · TypeScript · FastAPI · PostgreSQL · Fintoc · Google Meet</p>
-        <p>Conecta estudiantes con profesores: clases por Google Meet, pagos con Fintoc y paneles por rol.</p>
       </div>
     </section>
-  </article>
+
+    <section>
+      <h2>Proyectos destacados</h2>
+      <div class="entry">
+        <div class="head"><h3>C13 Hub <span>· Ventas y facturación para Canal 13</span></h3></div>
+        <p>Recibe pagos de Flow y Mercado Pago con reintentos y control de duplicados. Entrega boletas y notas de crédito a facturación por API, envía la boleta por correo y tiene un panel con roles para ventas y reembolsos.</p>
+        <p class="tech">NestJS, TypeORM, PostgreSQL, React, TypeScript</p>
+      </div>
+      <div class="entry">
+        <div class="head">
+          <h3>LicitaWin <span>· SaaS para Compras Ágiles</span></h3>
+          <a class="aside" href="https://licitawin.blackend.dev">licitawin.blackend.dev</a>
+        </div>
+        <p>Búsqueda de oportunidades, cotización con precios de retail asistida por IA, gestión de equipos en tiempo real y extensión de Chrome para enviar ofertas a Mercado Público.</p>
+        <p class="tech">Vue 3, TypeScript, Fastify, WebSockets, OpenAI, Claude API, Perplexity</p>
+      </div>
+      <div class="entry">
+        <div class="head">
+          <h3>Academia R <span>· E-learning para colaboradores de Ripley</span></h3>
+          <a class="aside" href="https://play.google.com/store/apps/details?id=com.alfredollanos.academiar&amp;hl=es_419">Google Play</a>
+        </div>
+        <p>App móvil para iOS y Android con el catálogo de cursos de Moodle, contenidos, evaluaciones y progreso.</p>
+        <p class="tech">React Native, TypeScript, Moodle API</p>
+      </div>
+      <div class="entry">
+        <div class="head">
+          <h3>EduMatch <span>· Clases particulares en línea</span></h3>
+          <a class="aside" href="https://edumatchchile.cl">edumatchchile.cl</a>
+        </div>
+        <p>Reserva de clases por Google Meet, pagos y retiros a profesores con Fintoc, y paneles para estudiantes, apoderados y profesores.</p>
+        <p class="tech">Vue 3, TypeScript, FastAPI, PostgreSQL, Google Calendar API, CI/CD</p>
+      </div>
+      <div class="entry">
+        <div class="head">
+          <h3>Alisur Formulator <span>· Nutrición para ganado lechero</span></h3>
+          <a class="aside" href="https://www.alisur.cl">alisur.cl</a>
+        </div>
+        <p>Plataforma multiempresa que calcula raciones con el modelo CNCPS e integra pedidos, pagos, inventario y producción.</p>
+        <p class="tech">Ruby on Rails, Vue.js, PostgreSQL, Sidekiq, Transbank</p>
+      </div>
+      <div class="entry">
+        <p><strong>Otros:</strong>
+          <a href="https://play.google.com/store/apps/details?id=com.alfredollanos.Caliper&amp;hl=es_419"><strong>Caliper</strong></a>, inventario forestal sin conexión (React Native, SQLite);
+          <a href="https://play.google.com/store/apps/details?id=pro.checkview.checkview_go&amp;hl=es_419"><strong>Checkview</strong></a>, inspección agrícola sin conexión (Flutter, AWS);
+          <a href="https://www.hereneo.cl"><strong>Hereneo</strong></a>, marketplace infantil (Vue.js, Fastify);
+          <a href="https://www.protef.cl"><strong>PROTEF</strong></a>, sitio corporativo (Next.js);
+          <strong>Chiquitina</strong>, correos a tickets (Rails).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Competencias técnicas</h2>
+      <dl class="skills">
+        <dt>Lenguajes</dt><dd>TypeScript, JavaScript, Python, Ruby, Dart, SQL, Go, C#, Java</dd>
+        <dt>Frontend y móvil</dt><dd>React, Next.js, Vue 3, Tailwind CSS, React Native, Expo, Flutter</dd>
+        <dt>Backend</dt><dd>Node.js, NestJS, Fastify, Express, FastAPI, Ruby on Rails, GraphQL, WebSockets</dd>
+        <dt>Datos</dt><dd>PostgreSQL, MySQL, MongoDB, SQLite, Redis, DynamoDB, Qdrant</dd>
+        <dt>Nube y DevOps</dt><dd>AWS, Google Cloud (GCP), Docker, GitHub Actions, Vercel, Heroku</dd>
+        <dt>IA</dt><dd>Claude API, Claude Code, OpenAI, Perplexity, embeddings y búsqueda vectorial</dd>
+        <dt>Pagos y otros</dt><dd>Mercado Pago, Flow, Transbank, Fintoc, Jest, Vitest, Pytest, Playwright, Git, SAP, Unity</dd>
+      </dl>
+    </section>
+
+    <div class="columns">
+      <section>
+        <h2>Educación</h2>
+        <div class="head">
+          <h3>Ingeniería Civil en Informática</h3>
+          <span class="aside">Mar 2018 – Sep 2024</span>
+        </div>
+        <p>Universidad Técnica Federico Santa María</p>
+        <p>Memoria: videojuego en Unity, <a href="https://darkyuyo.itch.io/lil-dancers"><strong>darkyuyo.itch.io/lil-dancers</strong></a></p>
+      </section>
+      <section>
+        <h2>Cursos e idiomas</h2>
+        <p>React Avanzado, Meta (2023)</p>
+        <p>Conceptos básicos de React, Meta (2023)</p>
+        <p>Español nativo, inglés intermedio</p>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
