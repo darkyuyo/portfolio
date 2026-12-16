@@ -4,17 +4,6 @@ import type { BookContent } from '../../data/books'
 
 type Props = { content: Extract<BookContent, { type: 'stack' }> }
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Frontend: '#1B435B',
-  Backend: '#2D4A1E',
-  'Bases de datos': '#5C3A1E',
-  Databases: '#5C3A1E',
-  'IA y automatización': '#6B3A1E',
-  'AI & Automation': '#6B3A1E',
-  'Nube y herramientas': '#4A2C5E',
-  'Cloud & Tools': '#4A2C5E',
-}
-
 export default function StackSection({ content }: Props) {
   const { t, i18n } = useTranslation()
   const lang = (i18n.language === 'es' ? 'es' : 'en') as 'es' | 'en'
@@ -33,7 +22,7 @@ export default function StackSection({ content }: Props) {
         {content.groups.map((group, gi) => (
           <div key={group.category.en}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: CATEGORY_COLORS[group.category[lang]] ?? '#5C3A1E', flexShrink: 0 }} />
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: group.color, flexShrink: 0 }} />
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(92,58,30,0.65)' }}>
                 {group.category[lang]}
               </span>
@@ -51,8 +40,8 @@ export default function StackSection({ content }: Props) {
                     fontWeight: 500,
                     padding: '4px 10px',
                     borderRadius: '3px',
-                    background: `${CATEGORY_COLORS[group.category[lang]] ?? '#5C3A1E'}22`,
-                    border: `1px solid ${CATEGORY_COLORS[group.category[lang]] ?? '#5C3A1E'}55`,
+                    background: `${group.color}1c`,
+                    border: `1px solid ${group.color}55`,
                     color: '#3a2208',
                     cursor: 'default',
                   }}
