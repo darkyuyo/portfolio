@@ -109,7 +109,7 @@ export const BOOKS: Book[] = [
         {
           category: { es: 'Frontend', en: 'Frontend' },
           color: '#1B435B',
-          skills: ['React', 'Next.js', 'Vue 3', 'Angular', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'Pinia', 'Vuex', 'Framer Motion', 'i18n', 'Vite', 'HTML5', 'CSS3'],
+          skills: ['React', 'Next.js', 'Vue 3', 'Angular', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'Pinia', 'Vuex', 'Framer Motion', 'Electron', 'i18n', 'Vite', 'HTML5', 'CSS3'],
         },
         {
           category: { es: 'Móvil', en: 'Mobile' },
