@@ -82,9 +82,9 @@ export const BOOKS: Book[] = [
       highlights: [
         { es: 'Desarrollador Fullstack', en: 'Fullstack Developer' },
         { es: 'Ingeniero Civil Informático', en: 'Software Engineer' },
-        { es: 'Móvil & Web', en: 'Mobile & Web' },
-        { es: 'AWS & Cloud', en: 'AWS & Cloud' },
-        { es: 'Trabajo en equipo', en: 'Team Player' },
+        { es: 'Apps en Google Play', en: 'Apps on Google Play' },
+        { es: 'AWS & Google Cloud', en: 'AWS & Google Cloud' },
+        { es: 'Pagos e integraciones', en: 'Payments & Integrations' },
       ],
     },
   },
