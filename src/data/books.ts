@@ -298,11 +298,27 @@ export const BOOKS: Book[] = [
       items: [
         {
           name: 'D&D Compendium',
-          stack: ['Next.js', 'TypeScript', 'Tailwind', 'Zod', 'next-intl'],
-          description: { es: 'Compendio privado de referencia para la mesa de D&D (reglas 2024): monstruos, conjuros, clases, especies, equipo, hojas de personaje y mapas, con interfaz bilingüe ES/EN a partir de los PDFs del Manual del Jugador y el Manual de Monstruos.', en: 'Private D&D 2024 table reference: monsters, spells, classes, species, gear, character sheets and maps, with a bilingual ES/EN UI built from Player’s Handbook and Monster Manual PDFs.' },
-          challenge: { es: 'Pasar PDFs irregulares (texto + OCR) a datos tipados bilingües útiles en mesa, sin perder estructura ni calidad de búsqueda/filtrado.', en: 'Turning messy PDFs (text + OCR) into typed bilingual data useful at the table without losing structure or search/filter quality.' },
-          solution: { es: 'Pipeline de extracción/parseo con validación Zod, app Next.js con i18n, fichas enlazadas al compendio y herramientas de mesa (personajes y mapas).', en: 'Extraction/parse pipeline with Zod validation, Next.js app with i18n, sheets linked to the compendium, and table tools (characters and maps).' },
+          stack: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Zod', 'next-intl'],
+          description: { es: 'Compendio privado y mesa online para D&D (reglas 2024), en español e inglés: monstruos ilustrados, conjuros, clases, equipo, guías de personajes y hojas editables. El DM abre una mesa con su mapa, invita por enlace y todos juegan en vivo con fichas, dados animados, áreas dibujadas y combate por turnos.', en: 'Private compendium and online tabletop for D&D (2024 rules), in Spanish and English: illustrated monsters, spells, classes, gear, character build guides and editable sheets. The DM opens a table with their map, invites players by link and everyone plays live with tokens, animated dice, drawn areas and turn-based combat.' },
+          challenge: { es: 'Convertir PDFs irregulares (texto y OCR) en datos bilingües fiables, y sincronizar la mesa en vivo sin que los jugadores reciban lo que el DM oculta: enemigos, su vida, tiradas secretas o zonas del mapa.', en: 'Turning messy PDFs (text and OCR) into reliable bilingual data, and syncing the table live without players ever receiving what the DM hides: enemies, their hit points, secret rolls or map areas.' },
+          solution: { es: 'Pipeline de extracción validado con Zod y mesa sobre Supabase Realtime, con consulta periódica de respaldo. El servidor decide los dados, filtra los datos según quién mira y pinta de negro las zonas ocultas en la imagen que reciben los jugadores.', en: 'Zod-validated extraction pipeline and a table built on Supabase Realtime, with polling as a fallback. The server decides dice results, filters data per viewer and blacks out hidden areas in the image players receive.' },
           demo: 'https://dnd-compendium-psi.vercel.app/',
+        },
+        {
+          name: 'Combate D&D',
+          stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
+          description: { es: 'App para llevar el combate en una mesa presencial de D&D: el DM crea una sala, los jugadores entran con un código o QR, sin registrarse, y todos siguen en su pantalla la iniciativa, los turnos y la vida.', en: 'App for running combat at an in-person D&D table: the DM creates a room, players join with a code or QR, no sign-up needed, and everyone follows initiative, turns and hit points on their own screen.' },
+          challenge: { es: 'Que todos vean el mismo combate en vivo, pero cada uno solo lo que le corresponde: los enemigos ocultos y la vida exacta de los enemigos son secretos del DM.', en: 'Keeping everyone on the same live combat while each person sees only what they should: hidden enemies and exact enemy hit points are the DM’s secret.' },
+          solution: { es: 'Reglas en PostgreSQL: lectura filtrada con RLS y escritura solo mediante funciones que validan permisos. Realtime avisa de los cambios, y la CI ejecuta pruebas pgTAP y de punta a punta antes de aplicar las migraciones.', en: 'Rules live in PostgreSQL: reads filtered with RLS and writes only through functions that check permissions. Realtime announces changes, and CI runs pgTAP and end-to-end tests before applying migrations.' },
+          demo: 'https://dnd-combate.vercel.app',
+        },
+        {
+          name: 'Miniaturas',
+          stack: ['Electron', 'Vue 3', 'TypeScript', 'Three.js', 'Python', 'Blender', 'ComfyUI', 'Claude Code'],
+          description: { es: 'App de escritorio para Windows que convierte imágenes de personajes de D&D en modelos 3D y en STL listos para imprimir, con cola de trabajos, visor 3D, historial y cambios pedidos por texto, como «base de piedra».', en: 'Windows desktop app that turns images of D&D characters into 3D models and print-ready STL files, with a job queue, 3D viewer, history and changes requested in plain text, such as “stone base”.' },
+          challenge: { es: 'Los modelos generados por IA traen huecos, piezas sueltas y partes demasiado finas para imprimir, y los cambios por texto implican ejecutar en el equipo código escrito por una IA.', en: 'AI-generated models come with holes, loose pieces and parts too thin to print, and text-based changes mean running AI-written code on the user’s machine.' },
+          solution: { es: 'Generación local con ComfyUI (Pixal3D y TRELLIS.2) y un proceso en Blender que cierra huecos, engrosa lo fino, añade la base y valida el STL. Claude propone cada cambio como script, que se muestra completo, con lo sospechoso destacado, y solo se ejecuta si el usuario lo aprueba.', en: 'Local generation with ComfyUI (Pixal3D and TRELLIS.2) and a Blender step that closes holes, thickens thin parts, adds the base and validates the STL. Claude proposes each change as a script, shown in full with suspicious lines highlighted, and it only runs if the user approves it.' },
+          github: 'https://github.com/darkyuyo/miniaturas',
         },
         {
           name: 'Arsis — VR',
